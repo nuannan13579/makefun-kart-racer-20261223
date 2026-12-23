@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#123524;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff8e7}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hidden{display:none!important}
+#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#posBox{position:absolute;top:18px;left:22px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#posNum{font-size:64px;font-weight:900;line-height:.95;font-style:italic}
+#posNum span{font-size:26px;opacity:.75}
+#lapLine{font-size:22px;font-weight:800;letter-spacing:2px;color:#ffd76a}
+#timeBox{position:absolute;top:18px;right:22px;text-align:right;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#raceTime{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}
+#bestLap{font-size:15px;font-weight:700;color:#bfe8ff}
+#coinLine{font-size:18px;font-weight:800;color:#ffd76a}
+#standings{position:absolute;top:120px;right:22px;background:rgba(10,32,24,.55);border:2px solid rgba(255,215,106,.5);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.55;min-width:132px}
+#standings .me{color:#ffd76a}
+#standings .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px 0 2px;border:1.5px solid #fff8}
+#minimap{position:absolute;left:18px;bottom:16px;background:rgba(10,32,24,.55);border:2px solid rgba(255,215,106,.5);border-radius:14px}
+#itemBox{position:absolute;right:26px;bottom:118px;width:92px;height:92px;border-radius:18px;background:linear-gradient(160deg,rgba(255,244,214,.95),rgba(255,205,110,.95));border:3px solid #b3541e;color:#5b2c0c;text-align:center;pointer-events:auto;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#itemIcon{font-size:44px;line-height:58px}
+#itemName{font-size:11px;font-weight:900;letter-spacing:1px}
+#itemBox.empty{opacity:.55;filter:grayscale(.6)}
+#itemBox.ready{animation:pulse .8s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+#speedBox{position:absolute;right:26px;bottom:16px;text-align:right;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#speedNum{display:inline-block;font-size:56px;font-weight:900;font-style:italic;line-height:1}
+#speedBox .unit{display:inline-block;font-weight:800;margin-left:4px}
+#boostBar{width:150px;height:10px;background:rgba(0,0,0,.45);border-radius:6px;margin:4px 0 0 auto;overflow:hidden;border:1px solid #ffffff55}
+#boostFill{height:100%;width:0%;background:linear-gradient(90deg,#37c8ff,#ffd76a,#ff7a3c);transition:width .08s}
+#banner{position:absolute;top:26%;left:0;right:0;text-align:center;font-size:92px;font-weight:900;font-style:italic;color:#ffd76a;text-shadow:0 5px 0 #b3541e,0 10px 28px rgba(0,0,0,.5);letter-spacing:2px}
+#toast{position:absolute;top:16%;left:0;right:0;text-align:center;font-size:30px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+#overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,transparent 30%,rgba(6,24,16,.55) 100%)}
+#panel{text-align:center;background:linear-gradient(165deg,rgba(16,52,36,.92),rgba(10,34,40,.92));border:3px solid #ffd76a;border-radius:26px;padding:26px 44px 22px;max-width:640px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#kicker{letter-spacing:3px;font-size:13px;font-weight:800;color:#ffb35c}
+#panel h1{margin:6px 0 4px;font-size:58px;line-height:1.02;font-weight:900;font-style:italic;color:#fff3d6;text-shadow:0 4px 0 #b3541e}
+#panel h1 span{color:#ffd76a;letter-spacing:6px}
+#tagline{font-size:16.5px;line-height:1.45;color:#e8f3df;margin:8px 0}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;text-align:left;font-size:14.5px;font-weight:700;margin:12px auto 16px;max-width:520px}
+kbd{background:#fff8e7;color:#173b2a;border-radius:5px;padding:1px 7px;margin-right:3px;font-family:inherit;font-weight:900;box-shadow:0 2px 0 #b9a77e}
+button{font-family:inherit;cursor:pointer}
+#startBtn,#againBtn{font-size:24px;font-weight:900;letter-spacing:1px;color:#4a2405;background:linear-gradient(180deg,#ffe29a,#ffb35c);border:3px solid #b3541e;border-radius:16px;padding:13px 42px;box-shadow:0 6px 0 #8a3f14,0 14px 28px rgba(0,0,0,.4)}
+#startBtn:hover,#againBtn:hover{transform:translateY(-2px)}
+#diffRow{margin-top:14px;font-weight:800;font-size:14px}
+.diff{background:transparent;color:#cfe8d2;border:2px solid #5d8a6b;border-radius:10px;padding:5px 14px;margin-left:6px;font-weight:800}
+.diff.sel{background:#ffd76a;color:#4a2405;border-color:#ffd76a}
+#foot{font-size:13.5px;color:#bcd8c0;line-height:1.5;margin:12px 0 0}
+#pauseBox,#resultBox{position:fixed;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;background:linear-gradient(165deg,rgba(16,52,36,.95),rgba(10,34,40,.95));border:3px solid #ffd76a;border-radius:24px;padding:24px 40px;box-shadow:0 24px 60px rgba(0,0,0,.55);min-width:420px}
+#pauseBox h2,#resultBox h2{margin:0 0 10px;font-size:40px;font-style:italic;color:#ffd76a;text-shadow:0 3px 0 #b3541e}
+#pauseBox button{display:block;margin:10px auto;font-size:18px;font-weight:900;color:#4a2405;background:linear-gradient(180deg,#ffe29a,#ffb35c);border:2.5px solid #b3541e;border-radius:12px;padding:10px 30px}
+#podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:8px 0 14px}
+.pod{border-radius:10px 10px 0 0;color:#3a2405;font-weight:900;padding:8px 6px;width:104px}
+.pod .who{font-size:15px}.pod .medal{font-size:30px}
+#resultTable{text-align:left;font-size:16px;font-weight:700;line-height:1.7;margin:0 auto 16px;width:fit-content}
+#resultTable .me{color:#ffd76a}
