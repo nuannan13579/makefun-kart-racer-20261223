@@ -25,7 +25,7 @@ Open `game/index.html` in Chrome — no server, no network, no build step.
   🖋 Ink Slick to drop behind you, or a 🧨 homing Firecracker —
   trailing racers draw better items
 - Golden lanterns on the racing line add a little permanent zip
-- Drift physics with skid marks and smoke, off-road slowdown, kart-to-kart
+- Slipstream drafting behind rivals, wrong-way warnings, and drift physics with skid marks and smoke, off-road slowdown, kart-to-kart
   bumps, rocket starts, live standings, minimap, lap/best-lap timing,
   three difficulties, a podium ceremony, and fully synthesized WebAudio
   engine, music and effects — no audio or image files at all

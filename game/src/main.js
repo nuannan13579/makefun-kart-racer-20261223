@@ -257,7 +257,7 @@ function makeKart(def, i) {
     item: null, boostT: 0, shieldT: 0, stunT: 0, spin: 0, drift: 0, driftDir: 0, driftCharge: 0,
     skill: i === 0 ? 1 : .94 + rng() * .09, lane: (rng() * 2 - 1) * 46, laneT: rng() * 4,
     finished: false, finishTime: 0, place: i + 1, coins: 0, wheel: 0, steerVis: 0, aiItemT: 2 + rng() * 5,
-    offroad: false, speed: 0,
+    offroad: false, speed: 0, slip: 0, wrongWay: false,
   };
 }
 function setupRace() {
@@ -465,6 +465,25 @@ function update(dt) {
         if ((a.isPlayer || b.isPlayer) && Math.abs(rel) > 120) { shake = Math.max(shake, .18); AudioSys.noise(.12, .18, 240); } }
     }
   }
+  // slipstream: tuck in behind a rival to charge a free boost
+  for (const k of karts) {
+    let drafting = false;
+    for (const o of karts) {
+      if (o === k) continue;
+      const dx = o.x - k.x, dy = o.y - k.y, d = Math.hypot(dx, dy);
+      const fx = Math.cos(k.ang), fy = Math.sin(k.ang);
+      if (d > 55 && d < 190 && (dx * fx + dy * fy) / d > .93 && k.speed > 240) drafting = true;
+    }
+    if (drafting) {
+      k.slip += dt;
+      if (rng() < .7) particles.push({ x: k.x + Math.cos(k.ang) * 30, y: k.y + Math.sin(k.ang) * 30, vx: -k.vx * .1, vy: -k.vy * .1, t: .3, max: .3, color: 'rgba(180,240,255,.9)', r: 4 });
+      if (k.slip > 1.1) { k.slip = 0; k.boostT = Math.max(k.boostT, .9); if (k.isPlayer) { toast('🌬 Slipstream boost!'); AudioSys.noise(.4, .22, 900); } }
+    } else k.slip = Math.max(0, k.slip - dt * 2);
+    // wrong-way detection against the circuit direction
+    const tang = pointAt(k.s).ang;
+    k.wrongWay = Math.abs(angDiff(k.ang, tang)) > 2.35 && Math.abs(k.speed) > 60;
+  }
+  if (player().wrongWay && toastT <= 0) toast('⚠ WRONG WAY!');
   // pickups
   for (const box of itemBoxes) {
     if (!box.active) { box.respawn -= dt; if (box.respawn <= 0) box.active = true; continue; }
@@ -571,7 +590,7 @@ function draw(t) {
   const W = canvas.width / dpr(), H = canvas.height / dpr();
   ctx.setTransform(dpr(), 0, 0, dpr(), 0, 0);
   ctx.fillStyle = '#1f6b38'; ctx.fillRect(0, 0, W, H);
-  const viewW = state === 'menu' ? 1750 : 1420;
+  const viewW = state === 'menu' ? 1750 : 1420 + (player() && player().boostT > 0 ? 130 : 0);
   cam.zoom = W / viewW;
   const sx = shake ? (rng() * 2 - 1) * shake * 22 : 0, sy = shake ? (rng() * 2 - 1) * shake * 22 : 0;
   ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(cam.zoom, cam.zoom); ctx.translate(-cam.x, -cam.y);
